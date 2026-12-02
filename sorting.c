@@ -27,6 +27,7 @@ void bubbleSort(int arr[], int n)
 }
 
 // 2. Selection Sort
+//finds the smallest element from the unsorted portion of the array and places it at the beginning.
 void selectionSort(int arr[], int n)
 {
     for (int i = 0; i < n - 1; i++)
@@ -46,6 +47,7 @@ void selectionSort(int arr[], int n)
 }
 
 // 3. Insertion Sort
+//Builds the final sorted array one item at a time by repeatedly taking the next element and inserting it into its correct position.
 void insertionSort(int arr[], int n)
 {
     for (int i = 1; i < n; i++)
@@ -127,6 +129,10 @@ void swap(int *a, int *b)
     *b = temp;
 }
 
+// Quick Sort selects one element as a pivot and rearranges the array so that:
+// - Smaller or equal elements come before the pivot.
+// - Greater elements come after the pivot.
+
 int partition(int arr[], int st, int end)
 {
     int pivot = arr[end];
@@ -143,7 +149,6 @@ int partition(int arr[], int st, int end)
     }
 
     swap(&arr[i + 1], &arr[end]);
-
     return i + 1;
 }
 
@@ -152,7 +157,6 @@ void quickSort(int arr[], int st, int end)
     if (st < end)
     {
         int pivotIndex = partition(arr, st, end);
-
         quickSort(arr, st, pivotIndex - 1);
         quickSort(arr, pivotIndex + 1, end);
     }
