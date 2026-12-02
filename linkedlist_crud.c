@@ -1,7 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
-#include <ctype.h>
 #include <limits.h>
 
 #define MAX_ATTEMPTS 3
@@ -9,9 +7,6 @@
 struct Student
 {
     unsigned int Id;
-    char Name[50];
-    int Age;
-    float Marks;
     struct Student *next;
 };
 
@@ -41,14 +36,12 @@ unsigned int getValidId()
 
     while (attempts < MAX_ATTEMPTS)
     {
-        printf("Enter ID: ");
+        printf("Enter Data: ");
 
         if (scanf("%lu", &tempId) != 1)
         {
             printf("Invalid\n");
-
             while (getchar() != '\n');
-
             attempts++;
         }
         else
@@ -58,17 +51,10 @@ unsigned int getValidId()
             if (ch != '\n')
             {
                 printf("Invalid\n");
-
                 while (getchar() != '\n');
-
                 attempts++;
             }
-            else if (tempId > UINT_MAX)
-            {
-                printf("Invalid\n");
-                attempts++;
-            }
-            else if (tempId == 0)
+            else if (tempId > UINT_MAX || tempId == 0)
             {
                 printf("Invalid\n");
                 attempts++;
@@ -94,133 +80,6 @@ unsigned int getValidId()
     return 0;
 }
 
-int isValidName(char name[])
-{
-    if (strlen(name) == 0)
-        return 0;
-
-    for (int i = 0; name[i] != '\0'; i++)
-    {
-        if (!isalpha((unsigned char)name[i]) && name[i] != ' ')
-            return 0;
-    }
-
-    return 1;
-}
-
-int getValidName(char name[])
-{
-    int attempts = 0;
-
-    while (attempts < MAX_ATTEMPTS)
-    {
-        printf("Enter Name: ");
-
-        gets(name);
-
-        if (isValidName(name))
-            return 1;
-
-        printf("Invalid\n");
-        attempts++;
-    }
-
-    printf("Invalid\n");
-    return 0;
-}
-
-int getValidAge()
-{
-    int age;
-    int attempts = 0;
-    char ch;
-
-    while (attempts < MAX_ATTEMPTS)
-    {
-        printf("Enter Age: ");
-
-        if (scanf("%d", &age) != 1)
-        {
-            printf("Invalid\n");
-
-            while (getchar() != '\n');
-
-            attempts++;
-        }
-        else
-        {
-            ch = getchar();
-
-            if (ch != '\n')
-            {
-                printf("Invalid\n");
-
-                while (getchar() != '\n');
-
-                attempts++;
-            }
-            else if (age < 1 || age > 100)
-            {
-                printf("Invalid\n");
-                attempts++;
-            }
-            else
-            {
-                return age;
-            }
-        }
-    }
-
-    printf("Invalid\n");
-    return -1;
-}
-
-float getValidMarks()
-{
-    float marks;
-    int attempts = 0;
-    char ch;
-
-    while (attempts < MAX_ATTEMPTS)
-    {
-        printf("Enter Marks: ");
-
-        if (scanf("%f", &marks) != 1)
-        {
-            printf("Invalid\n");
-
-            while (getchar() != '\n');
-
-            attempts++;
-        }
-        else
-        {
-            ch = getchar();
-
-            if (ch != '\n')
-            {
-                printf("Invalid\n");
-
-                while (getchar() != '\n');
-
-                attempts++;
-            }
-            else if (marks < 0 || marks > 100)
-            {
-                printf("Invalid\n");
-                attempts++;
-            }
-            else
-            {
-                return marks;
-            }
-        }
-    }
-
-    printf("Invalid\n");
-    return -1;
-}
-
 unsigned int getSearchId(char message[])
 {
     unsigned int id;
@@ -235,9 +94,7 @@ unsigned int getSearchId(char message[])
         if (scanf("%lu", &tempId) != 1)
         {
             printf("Invalid\n");
-
             while (getchar() != '\n');
-
             attempts++;
         }
         else
@@ -247,17 +104,10 @@ unsigned int getSearchId(char message[])
             if (ch != '\n')
             {
                 printf("Invalid\n");
-
                 while (getchar() != '\n');
-
                 attempts++;
             }
-            else if (tempId > UINT_MAX)
-            {
-                printf("Invalid\n");
-                attempts++;
-            }
-            else if (tempId == 0)
+            else if (tempId > UINT_MAX || tempId == 0)
             {
                 printf("Invalid\n");
                 attempts++;
@@ -294,30 +144,6 @@ void CreateStudent()
         return;
     }
 
-    //while (getchar() != '\n');
-
-    if (!getValidName(newNode->Name))
-    {
-        free(newNode);
-        return;
-    }
-
-    newNode->Age = getValidAge();
-
-    if (newNode->Age == -1)
-    {
-        free(newNode);
-        return;
-    }
-
-    newNode->Marks = getValidMarks();
-
-    if (newNode->Marks == -1)
-    {
-        free(newNode);
-        return;
-    }
-
     newNode->next = NULL;
 
     if (head == NULL)
@@ -343,21 +169,19 @@ void ReadStudent()
 
     if (head == NULL)
     {
-        printf("No student records\n");
+        printf("No data records\n");
         return;
     }
 
-    printf("\nSTUDENT RECORDS\n");
+    printf("\nLINKED LIST DATA\n");
 
     while (temp != NULL)
     {
-        printf("\nID      : %u", temp->Id);
-        printf("\nName    : %s", temp->Name);
-        printf("\nAge     : %d", temp->Age);
-        printf("\nMarks   : %.2f\n", temp->Marks);
-
+        printf("%u -> ", temp->Id);
         temp = temp->next;
     }
+
+    printf("NULL\n");
 }
 
 void updateStudent()
@@ -367,11 +191,11 @@ void updateStudent()
 
     if (head == NULL)
     {
-        printf("No student records\n");
+        printf("No data records\n");
         return;
     }
 
-    id = getSearchId("Enter ID to update: ");
+    id = getSearchId("Enter data to update: ");
 
     if (id == 0)
         return;
@@ -382,20 +206,14 @@ void updateStudent()
     {
         if (temp->Id == id)
         {
-            while (getchar() != '\n');
+            printf("Enter new data: ");
 
-            if (!getValidName(temp->Name))
+            if (scanf("%u", &temp->Id) != 1)
+            {
+                printf("Invalid\n");
+                while (getchar() != '\n');
                 return;
-
-            temp->Age = getValidAge();
-
-            if (temp->Age == -1)
-                return;
-
-            temp->Marks = getValidMarks();
-
-            if (temp->Marks == -1)
-                return;
+            }
 
             printf("Updated!\n");
             return;
@@ -415,11 +233,11 @@ void deleteStudent()
 
     if (head == NULL)
     {
-        printf("No student records\n");
+        printf("No data records\n");
         return;
     }
 
-    id = getSearchId("Enter ID to delete: ");
+    id = getSearchId("Enter data to delete: ");
 
     if (id == 0)
         return;
@@ -456,7 +274,7 @@ int main()
 
     while (1)
     {
-        printf("\nSTUDENT MANAGEMENT\n");
+        printf("\nLINKED LIST CRUD\n");
         printf("1. Create\n");
         printf("2. Read\n");
         printf("3. Update\n");
@@ -472,9 +290,7 @@ int main()
             if (scanf("%d", &choice) != 1)
             {
                 printf("Invalid\n");
-
                 while (getchar() != '\n');
-
                 attempts++;
             }
             else
@@ -484,9 +300,7 @@ int main()
                 if (ch != '\n')
                 {
                     printf("Invalid\n");
-
                     while (getchar() != '\n');
-
                     attempts++;
                 }
                 else if (choice < 1 || choice > 5)
